@@ -1,0 +1,204 @@
+{
+  "retrieved_at_utc": "2026-12-12T12:18:36.651193+00:00",
+  "central_data": {
+    "total_count": 16050,
+    "pagination_verified": true,
+    "second_page_sample_size": 5,
+    "titles_observed": {
+      "6": "Valorant",
+      "3": "League of Legends"
+    },
+    "tournaments_observed": {
+      "834197": "Pacific - LCQ (Regional Qualifier: Regional Qualifier)",
+      "837019": "Americas - Americas LCQ (Regional Finals: Regional Finals)",
+      "837017": "Americas - Americas LCQ (Round 1: Round 1)",
+      "834365": "Latin America - LATAM Qualifier Finals (Regional Finals: Regional Finals)",
+      "834193": "All SEA - South East Asia Qualifier Playoffs (Regional Qualifier: Regional Qualifier)",
+      "26": "GRID-TEST",
+      "836850": "Japan - Japan Qualifier Playoffs (Regional Qualifier: Regional Qualifier)"
+    },
+    "earliest_series_sample": [
+      {
+        "id": "562389",
+        "startTimeScheduled": "2022-05-09T17:00:00Z",
+        "title": {
+          "id": "6",
+          "name": "Valorant"
+        },
+        "tournament": {
+          "id": "106016",
+          "name": "Challengers DACH - Split 2 (Regular Season: Regular Season)"
+        }
+      },
+      {
+        "id": "562390",
+        "startTimeScheduled": "2022-05-09T19:00:00Z",
+        "title": {
+          "id": "6",
+          "name": "Valorant"
+        },
+        "tournament": {
+          "id": "106016",
+          "name": "Challengers DACH - Split 2 (Regular Season: Regular Season)"
+        }
+      },
+      {
+        "id": "562391",
+        "startTimeScheduled": "2022-05-10T17:00:00Z",
+        "title": {
+          "id": "6",
+          "name": "Valorant"
+        },
+        "tournament": {
+          "id": "106016",
+          "name": "Challengers DACH - Split 2 (Regular Season: Regular Season)"
+        }
+      }
+    ],
+    "latest_series_sample": [
+      {
+        "id": "3027781",
+        "startTimeScheduled": "2026-12-20T08:00:00Z",
+        "title": {
+          "id": "6",
+          "name": "Valorant"
+        },
+        "tournament": {
+          "id": "834197",
+          "name": "Pacific - LCQ (Regional Qualifier: Regional Qualifier)"
+        },
+        "teams": [
+          {
+            "baseInfo": {
+              "id": "393",
+              "name": "TBD-1"
+            }
+          },
+          {
+            "baseInfo": {
+              "id": "394",
+              "name": "TBD-2"
+            }
+          }
+        ]
+      },
+      {
+        "id": "3027780",
+        "startTimeScheduled": "2026-12-19T08:00:00Z",
+        "title": {
+          "id": "6",
+          "name": "Valorant"
+        },
+        "tournament": {
+          "id": "834197",
+          "name": "Pacific - LCQ (Regional Qualifier: Regional Qualifier)"
+        },
+        "teams": [
+          {
+            "baseInfo": {
+              "id": "393",
+              "name": "TBD-1"
+            }
+          },
+          {
+            "baseInfo": {
+              "id": "394",
+              "name": "TBD-2"
+            }
+          }
+        ]
+      },
+      {
+        "id": "3028149",
+        "startTimeScheduled": "2026-12-18T18:00:00Z",
+        "title": {
+          "id": "6",
+          "name": "Valorant"
+        },
+        "tournament": {
+          "id": "837019",
+          "name": "Americas - Americas LCQ (Regional Finals: Regional Finals)"
+        },
+        "teams": [
+          {
+            "baseInfo": {
+              "id": "393",
+              "name": "TBD-1"
+            }
+          },
+          {
+            "baseInfo": {
+              "id": "394",
+              "name": "TBD-2"
+            }
+          }
+        ]
+      },
+      {
+        "id": "3027779",
+        "startTimeScheduled": "2026-12-18T10:00:00Z",
+        "title": {
+          "id": "6",
+          "name": "Valorant"
+        },
+        "tournament": {
+          "id": "834197",
+          "name": "Pacific - LCQ (Regional Qualifier: Regional Qualifier)"
+        },
+        "teams": [
+          {
+            "baseInfo": {
+              "id": "393",
+              "name": "TBD-1"
+            }
+          },
+          {
+            "baseInfo": {
+              "id": "394",
+              "name": "TBD-2"
+            }
+          }
+        ]
+      },
+      {
+        "id": "3027778",
+        "startTimeScheduled": "2026-12-18T08:00:00Z",
+        "title": {
+          "id": "6",
+          "name": "Valorant"
+        },
+        "tournament": {
+          "id": "834197",
+          "name": "Pacific - LCQ (Regional Qualifier: Regional Qualifier)"
+        },
+        "teams": [
+          {
+            "baseInfo": {
+              "id": "393",
+              "name": "TBD-1"
+            }
+          },
+          {
+            "baseInfo": {
+              "id": "394",
+              "name": "TBD-2"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "series_state": {
+    "selected_series_id": "3027781",
+    "selected_series_title": {
+      "id": "6",
+      "name": "Valorant"
+    },
+    "rich_query_supported": false,
+    "minimal_query_supported": true,
+    "sample": null
+  },
+  "errors": [
+    "Rich Series State query failed: GRID GraphQL query returned errors."
+  ]
+}

@@ -1,4 +1,4 @@
-from pydantic import field_validator
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     database_url: str = (
         "postgresql+psycopg://stratos:stratos_dev_password@localhost:5432/stratos_db"
     )
+    grid_api_key: SecretStr | None = None
 
     @field_validator("cors_origins", mode="before")
     @classmethod
