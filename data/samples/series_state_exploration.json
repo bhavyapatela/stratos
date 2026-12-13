@@ -1,0 +1,322 @@
+{
+  "retrieved_at_utc": "2026-12-13T10:53:00.504230+00:00",
+  "selected_series": {
+    "id": "562389",
+    "startTimeScheduled": "2022-05-09T17:00:00Z",
+    "title": {
+      "id": "6",
+      "name": "Valorant"
+    },
+    "tournament": {
+      "id": "106016",
+      "name": "Challengers DACH - Split 2 (Regular Season: Regular Season)"
+    }
+  },
+  "minimal_state": {
+    "id": "562389",
+    "started": true,
+    "finished": true,
+    "valid": true,
+    "teams": [
+      {
+        "name": "Angry Titans",
+        "won": false
+      },
+      {
+        "name": "ALTERNATE aTTaX",
+        "won": false
+      }
+    ],
+    "games": [
+      {
+        "sequenceNumber": 1,
+        "finished": true
+      },
+      {
+        "sequenceNumber": 2,
+        "finished": true
+      }
+    ]
+  },
+  "field_probes": {
+    "series.format": {
+      "supported": false,
+      "error": "GRID GraphQL query returned errors."
+    },
+    "series.teams.id_score_kills_deaths": {
+      "supported": true,
+      "sample": {
+        "id": "562389",
+        "teams": [
+          {
+            "id": "3517",
+            "name": "Angry Titans",
+            "won": false,
+            "score": 1,
+            "kills": 9,
+            "deaths": 11
+          },
+          {
+            "id": "13",
+            "name": "ALTERNATE aTTaX",
+            "won": false,
+            "score": 1,
+            "kills": 11,
+            "deaths": 9
+          }
+        ]
+      }
+    },
+    "series.teams.players_basic": {
+      "supported": true,
+      "sample": {
+        "id": "562389",
+        "teams": [
+          {
+            "name": "Angry Titans",
+            "players": [
+              {
+                "id": "ed6e79cb-b5e4-50a3-92e3-277e6a602a84",
+                "name": "AT Lime"
+              },
+              {
+                "id": "1b26d69c-1eee-56f5-90ef-1b5732f51745",
+                "name": "AT HearthBeat"
+              },
+              {
+                "id": "1fd9418f-16ef-596c-aa58-e861610e10e9",
+                "name": "AT bipo"
+              },
+              {
+                "id": "72cef9df-ef86-5c65-b37e-4e0758c6558c",
+                "name": "AT Epzz"
+              },
+              {
+                "id": "b53e3201-bfe4-51dc-bcab-54491320a68a",
+                "name": "AT AFoxx"
+              }
+            ]
+          },
+          {
+            "name": "ALTERNATE aTTaX",
+            "players": [
+              {
+                "id": "4cf64188-c25e-5618-89ce-ad072a66758d",
+                "name": "ATN Xanarchy"
+              },
+              {
+                "id": "180cc404-80b2-5308-94ae-758310415d38",
+                "name": "ATN Barcode"
+              },
+              {
+                "id": "720d5316-30ae-5ef6-a465-b0ba87792101",
+                "name": "ATN McKonsti"
+              },
+              {
+                "id": "bcbeb435-b29f-5947-9427-b95e327463d9",
+                "name": "ATN rAsk"
+              },
+              {
+                "id": "1c3f5314-ddd8-5066-b782-5deaea88cc80",
+                "name": "ATN Highkitty"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "series.games.id_map": {
+      "supported": true,
+      "sample": {
+        "id": "562389",
+        "games": [
+          {
+            "id": "269ba285-7b27-4864-86f1-f7626b5c2b3c",
+            "sequenceNumber": 1,
+            "finished": true,
+            "map": {
+              "name": "Bonsai"
+            }
+          },
+          {
+            "id": "f7ebbbd8-411a-4526-ac11-2726811934b6",
+            "sequenceNumber": 2,
+            "finished": true,
+            "map": {
+              "name": "Ascent"
+            }
+          }
+        ]
+      }
+    },
+    "series.games.teams_basic": {
+      "supported": true,
+      "sample": {
+        "id": "562389",
+        "games": [
+          {
+            "sequenceNumber": 1,
+            "teams": [
+              {
+                "id": "3517",
+                "name": "Angry Titans",
+                "won": true,
+                "score": 13
+              },
+              {
+                "id": "13",
+                "name": "ALTERNATE aTTaX",
+                "won": false,
+                "score": 4
+              }
+            ]
+          },
+          {
+            "sequenceNumber": 2,
+            "teams": [
+              {
+                "id": "3517",
+                "name": "Angry Titans",
+                "won": false,
+                "score": 9
+              },
+              {
+                "id": "13",
+                "name": "ALTERNATE aTTaX",
+                "won": true,
+                "score": 13
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "series.games.teams.players_stats": {
+      "supported": false,
+      "error": "GRID GraphQL query returned errors."
+    },
+    "series.games.teams.players.character": {
+      "supported": true,
+      "sample": {
+        "id": "562389",
+        "games": [
+          {
+            "sequenceNumber": 1,
+            "teams": [
+              {
+                "name": "Angry Titans",
+                "players": [
+                  {
+                    "id": "ed6e79cb-b5e4-50a3-92e3-277e6a602a84",
+                    "name": "AT Lime"
+                  },
+                  {
+                    "id": "1b26d69c-1eee-56f5-90ef-1b5732f51745",
+                    "name": "AT HearthBeat"
+                  },
+                  {
+                    "id": "1fd9418f-16ef-596c-aa58-e861610e10e9",
+                    "name": "AT bipo"
+                  },
+                  {
+                    "id": "72cef9df-ef86-5c65-b37e-4e0758c6558c",
+                    "name": "AT Epzz"
+                  },
+                  {
+                    "id": "b53e3201-bfe4-51dc-bcab-54491320a68a",
+                    "name": "AT AFoxx"
+                  }
+                ]
+              },
+              {
+                "name": "ALTERNATE aTTaX",
+                "players": [
+                  {
+                    "id": "4cf64188-c25e-5618-89ce-ad072a66758d",
+                    "name": "ATN Xanarchy"
+                  },
+                  {
+                    "id": "180cc404-80b2-5308-94ae-758310415d38",
+                    "name": "ATN Barcode"
+                  },
+                  {
+                    "id": "720d5316-30ae-5ef6-a465-b0ba87792101",
+                    "name": "ATN McKonsti"
+                  },
+                  {
+                    "id": "bcbeb435-b29f-5947-9427-b95e327463d9",
+                    "name": "ATN rAsk"
+                  },
+                  {
+                    "id": "1c3f5314-ddd8-5066-b782-5deaea88cc80",
+                    "name": "ATN Highkitty"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sequenceNumber": 2,
+            "teams": [
+              {
+                "name": "Angry Titans",
+                "players": [
+                  {
+                    "id": "ed6e79cb-b5e4-50a3-92e3-277e6a602a84",
+                    "name": "AT Lime"
+                  },
+                  {
+                    "id": "1b26d69c-1eee-56f5-90ef-1b5732f51745",
+                    "name": "AT HearthBeat"
+                  },
+                  {
+                    "id": "1fd9418f-16ef-596c-aa58-e861610e10e9",
+                    "name": "AT bipo"
+                  },
+                  {
+                    "id": "72cef9df-ef86-5c65-b37e-4e0758c6558c",
+                    "name": "AT Epzz"
+                  },
+                  {
+                    "id": "b53e3201-bfe4-51dc-bcab-54491320a68a",
+                    "name": "AT AFoxx"
+                  }
+                ]
+              },
+              {
+                "name": "ALTERNATE aTTaX",
+                "players": [
+                  {
+                    "id": "4cf64188-c25e-5618-89ce-ad072a66758d",
+                    "name": "ATN Xanarchy"
+                  },
+                  {
+                    "id": "180cc404-80b2-5308-94ae-758310415d38",
+                    "name": "ATN Barcode"
+                  },
+                  {
+                    "id": "720d5316-30ae-5ef6-a465-b0ba87792101",
+                    "name": "ATN McKonsti"
+                  },
+                  {
+                    "id": "bcbeb435-b29f-5947-9427-b95e327463d9",
+                    "name": "ATN rAsk"
+                  },
+                  {
+                    "id": "1c3f5314-ddd8-5066-b782-5deaea88cc80",
+                    "name": "ATN Highkitty"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "series.games.segments_basic": {
+      "supported": false,
+      "error": "GRID GraphQL query returned errors."
+    }
+  },
+  "full_supported_sample": null
+}

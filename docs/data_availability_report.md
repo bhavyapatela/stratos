@@ -37,15 +37,38 @@
 
 ## 2. Series State API (`live-data-feed/series-state/graphql`)
 
-### Confirmed Available (Minimal Query)
-- `seriesState(id: $seriesId)` root query is accessible with `id`, `started`, `finished`, `valid`, `teams { name won }`, `games { sequenceNumber finished }`.
-- For future/unstarted series (e.g., `3027781`), `seriesState` returns `null`.
+Verified against completed VALORANT series **`562389`** (`Challengers DACH - Split 2`, `2022-05-09T17:00:00Z`, `Angry Titans` vs `ALTERNATE aTTaX`) via [`ingestion/explore_series_state.py`](../ingestion/explore_series_state.py).
+Sample output: [`data/samples/series_state_exploration.json`](../data/samples/series_state_exploration.json).
 
-### Unavailable / Rejected in Open Access (Rich Query)
-- The rich `seriesState` query requesting `teams { score kills deaths }`, `games { map { name } teams { players { character { id name } kills deaths assists } } segments { id type sequenceNumber finished } }` returned a GraphQL validation error (`GRID GraphQL query returned errors.`).
-- **Note:** Exact schema differences between Open Access and Commercial tiers must be inspected per-field before assuming availability.
+### Confirmed Available Fields
+- **`seriesState` root:**
+  - `id` (`ID` / string)
+  - `started` (`Boolean`)
+  - `finished` (`Boolean`)
+  - `valid` (`Boolean`)
+- **`seriesState.teams[]`:**
+  - `id` (`ID` / string)
+  - `name` (`String`)
+  - `won` (`Boolean`)
+  - `score` (`Int` — map wins in series)
+  - `kills` (`Int` — series-level team kills)
+  - `deaths` (`Int` — series-level team deaths)
+  - `players[]`: `id` (`UUID` string), `name` (`String`)
+- **`seriesState.games[]`:**
+  - `id` (`UUID` string)
+  - `sequenceNumber` (`Int`)
+  - `finished` (`Boolean`)
+  - `map`: `name` (`String`, e.g. `"Bonsai"`, `"Ascent"`)
+- **`seriesState.games[].teams[]`:**
+  - `id` (`ID` / string), `name` (`String`), `won` (`Boolean`), `score` (`Int` — round score per map)
+  - `players[]`: `id` (`UUID` string), `name` (`String`), `character { id name }` (schema-supported; omitted/null in 2022 sample)
+
+### Unavailable / Rejected in Open Access
+- `seriesState.format { name bestOf }` — rejected by GraphQL schema validation.
+- `seriesState.games[].teams[].players[]` with `kills`, `deaths`, `assists` — rejected by GraphQL schema validation.
+- `seriesState.games[].segments[]` (`id`, `type`, `sequenceNumber`, `finished`) — rejected by GraphQL schema validation.
 
 ### Not Yet Verified
-- **Completed Match State Payload:** Because the discovery script selected the newest series (`3027781`, scheduled for `2026-12-20`), `seriesState` returned `null`. Querying a **completed** historical series (e.g., `562389` or a recent completed VCT match) is required to verify which team, player, agent, and round-level fields are populated in `seriesState` for completed VALORANT matches.
-- **ACS / Granular Performance Stats:** Not yet verified in `seriesState` under Open Access.
+- **ACS / Granular Combat Stats:** Not yet verified in `seriesState` under Open Access.
+- **Recent VCT Series `character` Population:** Whether `character { id name }` is populated for 2024–2026 VCT matches (it was omitted in the 2022 `562389` sample).
 - **File Download API & Series Events API:** Out of scope for this milestone and not verified.

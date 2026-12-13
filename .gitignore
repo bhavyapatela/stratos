@@ -67,5 +67,7 @@ data/processed/*
 # IDEs & OS
 .vscode/
 .idea/
+.claude/
 .DS_Store
 Thumbs.db
+*.tsbuildinfo

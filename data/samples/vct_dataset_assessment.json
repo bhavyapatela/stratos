@@ -1,0 +1,97 @@
+{
+  "retrieved_at_utc": "2026-12-13T10:56:24.937459+00:00",
+  "central_data": {
+    "total_valorant_series_reported": 7226,
+    "series_fetched_in_run": 1000,
+    "pages_fetched": 20,
+    "truncated_by_max_pages_bound": false,
+    "future_scheduled_in_fetched": 11,
+    "past_in_fetched": 989,
+    "counts_by_year_in_fetched": {
+      "2026": 1000
+    },
+    "counts_by_category_in_fetched": {
+      "vct_regional_league": 294,
+      "other_or_ambiguous": 208,
+      "vct_international": 82,
+      "challengers": 416
+    },
+    "counts_by_year_and_category": {
+      "2026": {
+        "vct_regional_league": 294,
+        "other_or_ambiguous": 208,
+        "vct_international": 82,
+        "challengers": 416
+      }
+    },
+    "sample_tournaments_by_category": {
+      "vct_regional_league": [
+        "Americas - Americas LCQ (Regional Finals: Regional Finals)",
+        "Americas - Americas LCQ (Round 1: Round 1)",
+        "Challengers EMEA - Split 2 2026 (Group Stage: Group A)",
+        "Challengers EMEA - Split 2 2026 (Group Stage: Group B)",
+        "Challengers EMEA - Split 2 2026 (Group Stage: Group C)",
+        "Challengers EMEA - Split 2 2026 (Group Stage: Group D)",
+        "Challengers EMEA - Split 3 2026 (Group Stage: Group A)",
+        "Challengers EMEA - Split 3 2026 (Group Stage: Group B)",
+        "Challengers EMEA - Split 3 2026 (Group Stage: Group C)",
+        "Challengers EMEA - Split 3 2026 (Group Stage: Group D)"
+      ],
+      "other_or_ambiguous": [
+        "All SEA - South East Asia Qualifier Playoffs (Regional Qualifier: Regional Qualifier)",
+        "Europe - Europe Qualifier Playoffs (Knockouts: Knockouts)",
+        "Europe - Europe Qualifier Playoffs (Swiss: Swiss)",
+        "GRID-TEST",
+        "Japan - Japan Qualifier Playoffs (Regional Qualifier: Regional Qualifier)",
+        "Korea - Korea Qualifier Playoffs (Regional Qualifier: Regional Qualifier)",
+        "Last Chance Qualifier Americas - 2026 (Finals: Finals)",
+        "Last Chance Qualifier Americas - 2026 (Round 1: Round 1)",
+        "Last Chance Qualifier EMEA - 2026 (Playoffs: Playoffs)",
+        "Latin America - LATAM Qualifier Finals (Regional Finals: Regional Finals)"
+      ],
+      "vct_international": [
+        "Challengers LATAM N - ACE MASTERS 2026 (Playoffs: Playoffs)",
+        "Challengers LATAM S - ACE MASTERS 2026 (Playoffs: Playoffs)",
+        "Champions - Champions Shanghai (Groups: Group A)",
+        "Champions - Champions Shanghai (Groups: Group B)",
+        "Champions - Champions Shanghai (Groups: Group C)",
+        "Champions - Champions Shanghai (Groups: Group D)",
+        "Champions - Champions Shanghai (Playoffs: Playoffs)",
+        "Game Changers Championship - 2026 (Knockouts: Knockouts)",
+        "VALORANT Masters - Masters London (Playoffs: Playoffs)",
+        "VALORANT Masters - Masters London (Swiss: Swiss)"
+      ],
+      "challengers": [
+        "Challengers BR - Split 2 2026 (Group Stage: Group A)",
+        "Challengers BR - Split 2 2026 (Group Stage: Group B)",
+        "Challengers BR - Split 2 2026 (Play-Ins: Play-Ins)",
+        "Challengers BR - Split 2 2026 (Playoffs: Playoffs)",
+        "Challengers DACH - Split 2 2026 (Playoffs: Playoffs)",
+        "Challengers DACH - Split 2 2026 (Regular Season: Regular Season)",
+        "Challengers EMEA - Split 2 2026 (Playoffs: Playoffs)",
+        "Challengers EMEA - Split 3 2026 (Playoffs: Playoffs)",
+        "Challengers France - Split 2 2026 (Playoffs: Playoffs)",
+        "Challengers France - Split 2 2026 (Regular Season: Regular Season)"
+      ]
+    },
+    "pagination_errors": [
+      "Page 21 failed: GRID GraphQL query returned errors."
+    ]
+  },
+  "series_state_sample": {
+    "sampled_count": 15,
+    "successful_non_null": 15,
+    "null_responses": 0,
+    "failed_responses": 0,
+    "finished_true": 14,
+    "valid_true": 15,
+    "total_games": 45,
+    "total_team_appearances": 90,
+    "total_player_appearances": 450,
+    "player_appearances_with_character": 450,
+    "games_with_map_name": 45,
+    "missing_team_ids": 0,
+    "missing_player_ids": 0
+  },
+  "sample_errors": []
+}
