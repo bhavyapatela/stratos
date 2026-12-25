@@ -46,6 +46,7 @@ query CentralWindowSeries($first: Int!, $after: String, $gte: String!, $lte: Str
       hasNextPage
       endCursor
     }
+    totalCount
     edges {
       node {
         id
@@ -158,6 +159,61 @@ async def execute_with_retry(
     raise GRIDClientError(f"Failed after {max_retries} attempts: {last_exc}")
 
 
+async def _fetch_window_recursive(
+    client: GRIDClient,
+    w_start: datetime,
+    w_end: datetime,
+    page_size: int,
+    seen_ids: set[str],
+    results: list[dict[str, Any]],
+    max_series: int | None,
+) -> None:
+    """Fetch a date window, auto-subdividing if totalCount approaches 1,000."""
+    after: str | None = None
+    first_page = True
+    while True:
+        resp = await execute_with_retry(
+            client,
+            CENTRAL_DATA_URL,
+            CENTRAL_WINDOW_QUERY,
+            variables={
+                "first": page_size,
+                "after": after,
+                "gte": w_start.isoformat(),
+                "lte": w_end.isoformat(),
+            },
+        )
+        all_series = resp.get("allSeries", {})
+        total_count = all_series.get("totalCount") or 0
+
+        if first_page and total_count >= 900 and (w_end - w_start) > timedelta(hours=1):
+            mid = w_start + (w_end - w_start) / 2
+            await _fetch_window_recursive(client, w_start, mid, page_size, seen_ids, results, max_series)
+            if max_series and len(results) >= max_series:
+                return
+            await _fetch_window_recursive(client, mid, w_end, page_size, seen_ids, results, max_series)
+            return
+
+        first_page = False
+        for edge in all_series.get("edges", []):
+            node = edge.get("node")
+            if not node or not node.get("id"):
+                continue
+            sid = str(node["id"])
+            if sid in seen_ids:
+                continue
+            seen_ids.add(sid)
+            results.append(node)
+            if max_series and len(results) >= max_series:
+                return
+
+        page_info = all_series.get("pageInfo", {})
+        if not page_info.get("hasNextPage") or not page_info.get("endCursor"):
+            break
+        after = page_info["endCursor"]
+        await asyncio.sleep(0.1)
+
+
 async def fetch_central_series_windowed(
     client: GRIDClient,
     start_date: datetime,
@@ -173,37 +229,11 @@ async def fetch_central_series_windowed(
     results: list[dict[str, Any]] = []
 
     for w_start, w_end in windows:
-        after: str | None = None
-        while True:
-            resp = await execute_with_retry(
-                client,
-                CENTRAL_DATA_URL,
-                CENTRAL_WINDOW_QUERY,
-                variables={
-                    "first": page_size,
-                    "after": after,
-                    "gte": w_start.isoformat(),
-                    "lte": w_end.isoformat(),
-                },
-            )
-            all_series = resp.get("allSeries", {})
-            for edge in all_series.get("edges", []):
-                node = edge.get("node")
-                if not node or not node.get("id"):
-                    continue
-                sid = str(node["id"])
-                if sid in seen_ids:
-                    continue
-                seen_ids.add(sid)
-                results.append(node)
-                if max_series and len(results) >= max_series:
-                    return results
-
-            page_info = all_series.get("pageInfo", {})
-            if not page_info.get("hasNextPage") or not page_info.get("endCursor"):
-                break
-            after = page_info["endCursor"]
-            await asyncio.sleep(0.1)
+        await _fetch_window_recursive(
+            client, w_start, w_end, page_size, seen_ids, results, max_series
+        )
+        if max_series and len(results) >= max_series:
+            return results
 
     return results
 

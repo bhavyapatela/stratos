@@ -21,7 +21,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Ingest VCT series from GRID Open Access.")
     parser.add_argument("--start", default="2026-01-01T00:00:00Z", help="ISO start UTC")
     parser.add_argument("--end", default="2026-12-31T23:59:59Z", help="ISO end UTC")
-    parser.add_argument("--max-series", type=int, default=10, help="Max series to ingest")
+    parser.add_argument("--max-series", type=int, default=0, help="Max series to ingest (0 = unlimited)")
     args = parser.parse_args()
 
     start_dt = datetime.fromisoformat(args.start.replace("Z", "+00:00")).astimezone(UTC)
@@ -35,7 +35,7 @@ def main() -> None:
                 client=client,
                 start_date=start_dt,
                 end_date=end_dt,
-                max_series=args.max_series,
+                max_series=args.max_series or None,
             )
         )
     print(
