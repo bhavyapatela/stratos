@@ -1,89 +1,36 @@
-import { Database, Radio, Calendar, History, Swords, Users, UserRound } from "lucide-react";
-import { PageHeader } from "@/components/layout/page-header";
-import { StatCard } from "@/components/dashboard/stat-card";
-import { ModuleCard } from "@/components/dashboard/module-card";
-import { ActivityFeed } from "@/components/dashboard/activity-feed";
-import { SeriesTrendChart } from "@/components/dashboard/series-trend-chart";
-import { Badge } from "@/components/ui/badge";
-import { VERIFIED_DISCOVERY } from "@/lib/constants";
+import Link from "next/link";
+import { HeroVideo } from "@/components/landing/hero-video";
+import { MarketingShell } from "@/components/landing/marketing-shell";
+import { ModuleList } from "@/components/landing/module-list";
+import { SampleChart } from "@/components/landing/sample-chart";
 
-export default function OverviewPage() {
+export default function LandingPage() {
   return (
-    <div>
-      <PageHeader
-        title="Overview"
-        subtitle="VALORANT Competitive Intelligence & Performance Research"
-      />
+    <MarketingShell>
+      <HeroVideo>
+        <h1>VALORANT competitive intelligence</h1>
+        <p>Research agent and map picks from competitive match data. Team and player analysis is planned.</p>
+        <div className="hero-actions">
+          <Link href="/overview" className="primary-cta">Explore the platform</Link>
+          <a href="#analytics" className="secondary-cta">View sample research</a>
+        </div>
+      </HeroVideo>
 
-      <section className="mb-8">
-        <div className="mb-3.5 flex items-center gap-2.5">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Dataset Status
-          </h2>
-          <Badge variant="accent">Verified discovery</Badge>
+      <section className="analytics-section" id="analytics">
+        <div className="analytics-intro" data-reveal>
+          <h2>Agent and map results</h2>
+          <p>The top seven agents and maps by share in a January 2026 sample. <Link href="/analytics" className="text-link">See how it is measured</Link></p>
         </div>
-        <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <StatCard
-            icon={Radio}
-            label="GRID API Connection"
-            value="Connected"
-            caption="Central Data & Series State verified"
-          />
-          <StatCard
-            icon={Database}
-            label="Accessible Series"
-            value={VERIFIED_DISCOVERY.accessibleSeries.toLocaleString()}
-            caption="Central Data allSeries discovery result"
-          />
-          <StatCard
-            icon={History}
-            label="Historical Coverage"
-            value={`Since ${VERIFIED_DISCOVERY.historicalCoverageStart}`}
-            caption="Earliest accessible series schedule"
-          />
-          <StatCard
-            icon={Calendar}
-            label="Last Data Discovery"
-            value={VERIFIED_DISCOVERY.lastDiscoveryDate}
-            caption="Most recent discovery run"
-          />
-        </div>
+        <SampleChart />
       </section>
 
-      <section className="mb-8">
-        <h2 className="mb-3.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          Research Modules
-        </h2>
-        <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-3">
-          <ModuleCard
-            icon={Swords}
-            title="Meta Intelligence"
-            description="Agent composition and map trends across the accessible dataset."
-            href="/meta-intelligence"
-          />
-          <ModuleCard
-            icon={Users}
-            title="Team Intelligence"
-            description="Team performance, map statistics and series outcomes."
-            href="/team-intelligence"
-          />
-          <ModuleCard
-            icon={UserRound}
-            title="Player Intelligence"
-            description="Player participation, agent usage and series involvement."
-            href="/player-intelligence"
-          />
+      <section className="platform-section" id="platform">
+        <div className="platform-intro" data-reveal>
+          <h2>Three ways to study competition</h2>
+          <p>Meta intelligence has a sample to explore today. Team and player views are planned.</p>
         </div>
+        <ModuleList />
       </section>
-
-      <section className="grid grid-cols-1 gap-4 lg:grid-cols-5">
-        <div className="lg:col-span-3">
-          <SeriesTrendChart />
-        </div>
-        <div className="lg:col-span-2">
-          <ActivityFeed />
-        </div>
-      </section>
-    </div>
+    </MarketingShell>
   );
 }

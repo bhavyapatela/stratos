@@ -1,46 +1,23 @@
 import { UserRound, Swords } from "lucide-react";
-import { PageHeader } from "@/components/layout/page-header";
-import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 
 export default function PlayerIntelligencePage() {
   return (
-    <div>
-      <PageHeader
-        title="Player Intelligence"
-        subtitle="Player participation and agent usage across accessible series"
-      />
-
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <div>
-              <CardTitle>Player Participation</CardTitle>
-              <CardDescription>Series appearances and roster activity</CardDescription>
-            </div>
-            <UserRound className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <EmptyState
-            icon={UserRound}
-            title="No processed data available yet"
-            description="Player participation analytics require processed match data, which has not been generated for this dataset."
-          />
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <div>
-              <CardTitle>Agent Usage</CardTitle>
-              <CardDescription>Per-player agent pick distribution</CardDescription>
-            </div>
-            <Swords className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <EmptyState
-            icon={Swords}
-            title="No processed data available yet"
-            description="Agent usage analytics require processed match data, which has not been generated for this dataset."
-          />
-        </Card>
+    <div className="intelligence-route player-route">
+      <header className="route-heading">
+        <h1>Player intelligence</h1>
+        <p>Follow player participation and agent choices across the competitive record.</p>
+      </header>
+      <div className="route-intro-line"><span>Planned views</span><p>Series appearances, roster activity and player-level agent distribution.</p></div>
+      <div className="route-study-grid">
+        <section className="route-study">
+          <header><UserRound size={18} /><div><h2>Player participation</h2><p>Series appearances and roster activity</p></div></header>
+          <EmptyState icon={UserRound} title="Processed player records are not available yet" description="Player-level comparisons need validated match records and roster participation data." />
+        </section>
+        <section className="route-study">
+          <header><Swords size={18} /><div><h2>Agent use</h2><p>Per-player agent distribution</p></div></header>
+          <EmptyState icon={Swords} title="Player agent records are not available yet" description="This view will use player-game appearances once those records are connected." />
+        </section>
       </div>
     </div>
   );

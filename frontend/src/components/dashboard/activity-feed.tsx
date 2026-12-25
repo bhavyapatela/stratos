@@ -5,8 +5,8 @@ const ACTIVITY = [
   {
     icon: RadioTower,
     label: "Central Data discovery run completed",
-    detail: "16,050 series indexed via allSeries",
-    time: "2026-12-12",
+    detail: "7,226 VALORANT series reported by allSeries",
+    time: "2026-12-13",
   },
   {
     icon: Database,

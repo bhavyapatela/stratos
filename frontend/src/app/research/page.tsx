@@ -1,99 +1,51 @@
-import { CheckCircle2, AlertTriangle } from "lucide-react";
-import { PageHeader } from "@/components/layout/page-header";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import Link from "next/link";
+import { CheckCircle2, CircleAlert } from "lucide-react";
 import { VERIFIED_DISCOVERY } from "@/lib/constants";
 
-const DATA_CATEGORIES = [
-  { name: "Central Data (Series Metadata)", detail: "Series, tournaments, stages, teams, scheduling" },
-  { name: "Series State (Live/Completed)", detail: "Team scores, kills/deaths, game-level results" },
-  { name: "Pagination & Ordering", detail: "Cursor-based pagination, StartTimeScheduled ordering" },
+const dataCategories = [
+  ["Series metadata", "Series, tournaments, stages, teams and schedules from GRID Central Data."],
+  ["Series state", "Scores, player statistics and game-level results from completed series."],
+  ["Discovery method", "Cursor pagination ordered by scheduled start time."],
 ];
 
-const LIMITATIONS = [
-  "Figures reflect discovery results, not fully processed or validated match records.",
-  "Series State has been verified against a single completed series; broader coverage is unconfirmed.",
-  "Player- and agent-level analytics require a processing pipeline not yet implemented.",
+const limitations = [
+  "Discovery totals are not the same as fully processed or validated match records.",
+  "Series State was verified against one completed series; broader coverage remains unconfirmed.",
+  "Player and agent comparisons use a validation sample while historical expansion continues.",
 ];
 
 export default function ResearchPage() {
   return (
-    <div>
-      <PageHeader
-        title="Research / Data Sources"
-        subtitle="Current data source connectivity and known limitations"
-      />
+    <div className="intelligence-route research-route">
+      <header className="route-heading">
+        <h1>Data sources and method</h1>
+        <p>Review where STRATOS gets its data, what has been checked and what the current totals mean.</p>
+      </header>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <div>
-              <CardTitle>GRID Open Access</CardTitle>
-              <CardDescription>Central Data & Series State GraphQL APIs</CardDescription>
-            </div>
-            <Badge variant="success">
-              <CheckCircle2 className="h-3 w-3" /> Connected
-            </Badge>
-          </CardHeader>
-          <CardContent>
-            <p className="mb-4 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              Available Data Categories
-            </p>
-            <ul className="space-y-3">
-              {DATA_CATEGORIES.map((category) => (
-                <li key={category.name} className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" strokeWidth={2} />
-                  <div>
-                    <p className="text-[13px] font-medium text-foreground">{category.name}</p>
-                    <p className="text-xs text-muted-foreground">{category.detail}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </CardContent>
-        </Card>
+      <section className="research-source">
+        <div className="source-title"><span className="source-mark"><CheckCircle2 size={18} /></span><div><h2>GRID Open Access</h2><p>Central Data and Series State APIs</p></div></div>
+        <p className="source-status"><i /> Both connections verified</p>
+      </section>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Historical Coverage</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div>
-              <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Earliest Series</p>
-              <p className="text-sm font-medium text-foreground">{VERIFIED_DISCOVERY.earliestSeriesDate}</p>
-            </div>
-            <div>
-              <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Latest Scheduled</p>
-              <p className="text-sm font-medium text-foreground">{VERIFIED_DISCOVERY.latestSeriesDate}</p>
-            </div>
-            <div>
-              <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Accessible Series</p>
-              <p className="text-sm font-medium text-foreground">
-                {VERIFIED_DISCOVERY.accessibleSeries.toLocaleString()}
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+      <div className="research-columns">
+        <section className="research-list">
+          <h2>Available records</h2>
+          <ul>{dataCategories.map(([title, description]) => <li key={title}><span><CheckCircle2 size={15} /></span><div><h3>{title}</h3><p>{description}</p></div></li>)}</ul>
+        </section>
+        <section className="coverage-panel">
+          <h2>Accessible coverage</h2>
+          <div><span>VALORANT series in index</span><strong>{VERIFIED_DISCOVERY.accessibleSeries.toLocaleString()}</strong></div>
+          <div><span>Earliest series</span><strong>{VERIFIED_DISCOVERY.earliestSeriesDate}</strong></div>
+          <div><span>Latest scheduled</span><strong>{VERIFIED_DISCOVERY.latestSeriesDate}</strong></div>
+          <p>Discovery figures describe the accessible index, not analyzed match counts.</p>
+        </section>
       </div>
 
-      <Card className="mt-4">
-        <CardHeader>
-          <div>
-            <CardTitle>Known Data Limitations</CardTitle>
-            <CardDescription>Constraints to account for in downstream research</CardDescription>
-          </div>
-        </CardHeader>
-        <CardContent>
-          <ul className="space-y-3">
-            {LIMITATIONS.map((limitation) => (
-              <li key={limitation} className="flex items-start gap-3">
-                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warning" strokeWidth={2} />
-                <p className="text-[13px] text-muted-foreground">{limitation}</p>
-              </li>
-            ))}
-          </ul>
-        </CardContent>
-      </Card>
+      <section className="limitations-panel">
+        <div><CircleAlert size={18} /><div><h2>Limits of the current analysis</h2><p>Use these notes when comparing samples or interpreting coverage.</p></div></div>
+        <ul>{limitations.map((limitation) => <li key={limitation}>{limitation}</li>)}</ul>
+        <Link href="/meta-intelligence" className="route-inline-link">Open the sample analysis</Link>
+      </section>
     </div>
   );
 }

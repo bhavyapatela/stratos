@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { AppShell } from "@/components/layout/app-shell";
+import { siteFonts } from "@/components/landing/fonts";
 
 export const metadata: Metadata = {
   title: "STRATOS | VALORANT Competitive Intelligence",
@@ -13,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={siteFonts}>
       <body className="antialiased">
         <AppShell>{children}</AppShell>
       </body>
