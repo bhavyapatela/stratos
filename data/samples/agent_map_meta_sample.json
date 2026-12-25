@@ -1,0 +1,385 @@
+{
+  "note": "Descriptive sample from 100-series Jan 2026 dataset (finished_and_valid). Not representative of full VALORANT meta.",
+  "agent_frequency": {
+    "summary": {
+      "scope": "finished_and_valid",
+      "total_series_in_db": 100,
+      "eligible_series": 87,
+      "excluded_series": 13,
+      "eligible_games": 197,
+      "eligible_team_games": 394,
+      "total_appearances": 1977,
+      "non_null_agent_appearances": 1970,
+      "null_agent_appearances": 7
+    },
+    "agents": [
+      {
+        "agent_name": "omen",
+        "appearances": 231,
+        "appearance_share_pct": 11.73,
+        "team_games_picked": 231,
+        "pick_rate_pct": 58.63
+      },
+      {
+        "agent_name": "viper",
+        "appearances": 218,
+        "appearance_share_pct": 11.07,
+        "team_games_picked": 218,
+        "pick_rate_pct": 55.33
+      },
+      {
+        "agent_name": "waylay",
+        "appearances": 197,
+        "appearance_share_pct": 10.0,
+        "team_games_picked": 197,
+        "pick_rate_pct": 50.0
+      },
+      {
+        "agent_name": "yoru",
+        "appearances": 183,
+        "appearance_share_pct": 9.29,
+        "team_games_picked": 183,
+        "pick_rate_pct": 46.45
+      },
+      {
+        "agent_name": "sova",
+        "appearances": 182,
+        "appearance_share_pct": 9.24,
+        "team_games_picked": 182,
+        "pick_rate_pct": 46.19
+      },
+      {
+        "agent_name": "fade",
+        "appearances": 143,
+        "appearance_share_pct": 7.26,
+        "team_games_picked": 143,
+        "pick_rate_pct": 36.29
+      },
+      {
+        "agent_name": "astra",
+        "appearances": 118,
+        "appearance_share_pct": 5.99,
+        "team_games_picked": 118,
+        "pick_rate_pct": 29.95
+      },
+      {
+        "agent_name": "neon",
+        "appearances": 83,
+        "appearance_share_pct": 4.21,
+        "team_games_picked": 83,
+        "pick_rate_pct": 21.07
+      },
+      {
+        "agent_name": "raze",
+        "appearances": 71,
+        "appearance_share_pct": 3.6,
+        "team_games_picked": 71,
+        "pick_rate_pct": 18.02
+      },
+      {
+        "agent_name": "brimstone",
+        "appearances": 63,
+        "appearance_share_pct": 3.2,
+        "team_games_picked": 63,
+        "pick_rate_pct": 15.99
+      },
+      {
+        "agent_name": "killjoy",
+        "appearances": 61,
+        "appearance_share_pct": 3.1,
+        "team_games_picked": 61,
+        "pick_rate_pct": 15.48
+      },
+      {
+        "agent_name": "cypher",
+        "appearances": 60,
+        "appearance_share_pct": 3.05,
+        "team_games_picked": 60,
+        "pick_rate_pct": 15.23
+      },
+      {
+        "agent_name": "chamber",
+        "appearances": 57,
+        "appearance_share_pct": 2.89,
+        "team_games_picked": 57,
+        "pick_rate_pct": 14.47
+      },
+      {
+        "agent_name": "skye",
+        "appearances": 51,
+        "appearance_share_pct": 2.59,
+        "team_games_picked": 51,
+        "pick_rate_pct": 12.94
+      },
+      {
+        "agent_name": "tejo",
+        "appearances": 50,
+        "appearance_share_pct": 2.54,
+        "team_games_picked": 50,
+        "pick_rate_pct": 12.69
+      },
+      {
+        "agent_name": "breach",
+        "appearances": 47,
+        "appearance_share_pct": 2.39,
+        "team_games_picked": 47,
+        "pick_rate_pct": 11.93
+      },
+      {
+        "agent_name": "kay/o",
+        "appearances": 43,
+        "appearance_share_pct": 2.18,
+        "team_games_picked": 43,
+        "pick_rate_pct": 10.91
+      },
+      {
+        "agent_name": "jett",
+        "appearances": 32,
+        "appearance_share_pct": 1.62,
+        "team_games_picked": 32,
+        "pick_rate_pct": 8.12
+      },
+      {
+        "agent_name": "sage",
+        "appearances": 20,
+        "appearance_share_pct": 1.02,
+        "team_games_picked": 20,
+        "pick_rate_pct": 5.08
+      },
+      {
+        "agent_name": "veto",
+        "appearances": 16,
+        "appearance_share_pct": 0.81,
+        "team_games_picked": 16,
+        "pick_rate_pct": 4.06
+      },
+      {
+        "agent_name": "vyse",
+        "appearances": 12,
+        "appearance_share_pct": 0.61,
+        "team_games_picked": 12,
+        "pick_rate_pct": 3.05
+      },
+      {
+        "agent_name": "phoenix",
+        "appearances": 9,
+        "appearance_share_pct": 0.46,
+        "team_games_picked": 9,
+        "pick_rate_pct": 2.28
+      },
+      {
+        "agent_name": "iso",
+        "appearances": 7,
+        "appearance_share_pct": 0.36,
+        "team_games_picked": 7,
+        "pick_rate_pct": 1.78
+      },
+      {
+        "agent_name": "deadlock",
+        "appearances": 5,
+        "appearance_share_pct": 0.25,
+        "team_games_picked": 5,
+        "pick_rate_pct": 1.27
+      },
+      {
+        "agent_name": "gekko",
+        "appearances": 4,
+        "appearance_share_pct": 0.2,
+        "team_games_picked": 4,
+        "pick_rate_pct": 1.02
+      },
+      {
+        "agent_name": "harbor",
+        "appearances": 3,
+        "appearance_share_pct": 0.15,
+        "team_games_picked": 3,
+        "pick_rate_pct": 0.76
+      },
+      {
+        "agent_name": "clove",
+        "appearances": 2,
+        "appearance_share_pct": 0.1,
+        "team_games_picked": 2,
+        "pick_rate_pct": 0.51
+      },
+      {
+        "agent_name": "reyna",
+        "appearances": 2,
+        "appearance_share_pct": 0.1,
+        "team_games_picked": 2,
+        "pick_rate_pct": 0.51
+      }
+    ]
+  },
+  "map_popularity": {
+    "total_games": 197,
+    "maps": [
+      {
+        "map_name": "haven",
+        "game_count": 37,
+        "popularity_pct": 18.78
+      },
+      {
+        "map_name": "abyss",
+        "game_count": 35,
+        "popularity_pct": 17.77
+      },
+      {
+        "map_name": "corrode",
+        "game_count": 34,
+        "popularity_pct": 17.26
+      },
+      {
+        "map_name": "bind",
+        "game_count": 32,
+        "popularity_pct": 16.24
+      },
+      {
+        "map_name": "split",
+        "game_count": 31,
+        "popularity_pct": 15.74
+      },
+      {
+        "map_name": "pearl",
+        "game_count": 13,
+        "popularity_pct": 6.6
+      },
+      {
+        "map_name": "breeze",
+        "game_count": 10,
+        "popularity_pct": 5.08
+      },
+      {
+        "map_name": "sunset",
+        "game_count": 5,
+        "popularity_pct": 2.54
+      }
+    ]
+  },
+  "top_compositions": {
+    "total_complete_team_games": 387,
+    "excluded_incomplete_team_games": 7,
+    "compositions": [
+      {
+        "map_name": "haven",
+        "agents": [
+          "killjoy",
+          "neon",
+          "omen",
+          "sova",
+          "viper"
+        ],
+        "count": 23,
+        "pct_of_complete_team_games": 5.94
+      },
+      {
+        "map_name": "corrode",
+        "agents": [
+          "kay/o",
+          "omen",
+          "sova",
+          "viper",
+          "waylay"
+        ],
+        "count": 14,
+        "pct_of_complete_team_games": 3.62
+      },
+      {
+        "map_name": "bind",
+        "agents": [
+          "brimstone",
+          "fade",
+          "viper",
+          "waylay",
+          "yoru"
+        ],
+        "count": 12,
+        "pct_of_complete_team_games": 3.1
+      },
+      {
+        "map_name": "bind",
+        "agents": [
+          "brimstone",
+          "fade",
+          "raze",
+          "viper",
+          "yoru"
+        ],
+        "count": 12,
+        "pct_of_complete_team_games": 3.1
+      },
+      {
+        "map_name": "split",
+        "agents": [
+          "fade",
+          "omen",
+          "viper",
+          "waylay",
+          "yoru"
+        ],
+        "count": 12,
+        "pct_of_complete_team_games": 3.1
+      },
+      {
+        "map_name": "split",
+        "agents": [
+          "fade",
+          "omen",
+          "raze",
+          "viper",
+          "yoru"
+        ],
+        "count": 11,
+        "pct_of_complete_team_games": 2.84
+      },
+      {
+        "map_name": "abyss",
+        "agents": [
+          "astra",
+          "breach",
+          "chamber",
+          "tejo",
+          "waylay"
+        ],
+        "count": 10,
+        "pct_of_complete_team_games": 2.58
+      },
+      {
+        "map_name": "abyss",
+        "agents": [
+          "astra",
+          "sova",
+          "veto",
+          "waylay",
+          "yoru"
+        ],
+        "count": 10,
+        "pct_of_complete_team_games": 2.58
+      },
+      {
+        "map_name": "corrode",
+        "agents": [
+          "fade",
+          "omen",
+          "viper",
+          "waylay",
+          "yoru"
+        ],
+        "count": 9,
+        "pct_of_complete_team_games": 2.33
+      },
+      {
+        "map_name": "haven",
+        "agents": [
+          "killjoy",
+          "omen",
+          "sova",
+          "viper",
+          "yoru"
+        ],
+        "count": 7,
+        "pct_of_complete_team_games": 1.81
+      }
+    ]
+  }
+}
