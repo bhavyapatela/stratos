@@ -13,5 +13,8 @@
     "components": "@/components",
     "utils": "@/lib/utils",
     "ui": "@/components/ui"
+  },
+  "registries": {
+    "@liquid": "https://liquidcomponents.xyz/r/{name}.json"
   }
 }
